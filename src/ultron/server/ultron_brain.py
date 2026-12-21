@@ -595,7 +595,8 @@ def _chat_stream(  # -> Generator[str, None, dict]
         "tools": _tools(own_browser),
     }
     if headers:  # a provider directly: some reject reasoning_effort
-        body.pop("reasoning_effort")
+        if "127.0.0.1:11434" not in url:
+            body.pop("reasoning_effort")
         if "api.openai.com" in url:  # OpenAI's GPT-6 models refuse a temperature
             body.pop("temperature")
     content, calls, t = "", {}, time.time()
